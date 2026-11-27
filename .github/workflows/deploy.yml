@@ -49,6 +49,9 @@ jobs:
         env:
           KEY: ${{ secrets.EC2_SSH_KEY }}
         run: |
+          for name in HOST USER_NAME KEY; do
+            [ -n "${!name}" ] || { echo "::error::Secret for $name is empty. Add EC2_HOST, EC2_USER and EC2_SSH_KEY under Settings > Secrets and variables > Actions > Repository secrets."; exit 1; }
+          done
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
