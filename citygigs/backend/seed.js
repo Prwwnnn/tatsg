@@ -32,6 +32,8 @@ const events = [
 ]
 
 await mongoose.connect(process.env.DB_URL || "mongodb://localhost:27017/citygigs")
+// shows where the data is going (never prints the password)
+console.log(`seeding database "${mongoose.connection.name}" on ${mongoose.connection.host}`)
 
 const email = (process.env.ADMIN_EMAIL || "admin@citygigs.test").toLowerCase()
 const password = process.env.ADMIN_PASSWORD || "admin123"

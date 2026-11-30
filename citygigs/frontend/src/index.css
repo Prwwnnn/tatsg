@@ -13,7 +13,6 @@ header { display: flex; justify-content: space-between; align-items: center; fle
 nav a, nav button { margin-left: 14px; }
 nav.admin { background: #f3f3f3; padding: 6px 10px; font-size: 0.9rem; }
 nav.admin a { margin-left: 10px; }
-footer { border-top: 1px solid #ddd; padding: 16px 0; color: #666; font-size: 0.85rem; }
 
 button { font: inherit; padding: 6px 14px; border: 1px solid #1a56a0; background: #1a56a0; color: #fff; border-radius: 4px; cursor: pointer; }
 button.link { border: 0; background: none; color: #1a56a0; padding: 0; text-decoration: underline; }

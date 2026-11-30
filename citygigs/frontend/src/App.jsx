@@ -81,8 +81,6 @@ const App = () => {
           <Route path="*" element={<p>Page not found. <Link to="/events">See events</Link></p>} />
         </Routes>
       </main>
-
-      <footer>&copy; {new Date().getFullYear()} {SITE_NAME}. Pay at the gate.</footer>
     </div>
   )
 }
