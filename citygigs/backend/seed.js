@@ -2,9 +2,9 @@
 // creates an admin account and some sample events (only if there are none yet)
 
 import "dotenv/config"
-import bcrypt from "bcrypt"
+import bcrypt from "bcryptjs"
 import mongoose from "mongoose"
-import connectToDb from "./src/connectToDb.js"
+
 import User from "./src/schema/userSchema.js"
 import Event from "./src/schema/eventSchema.js"
 
@@ -31,7 +31,7 @@ const events = [
     { title: "Sunrise Trail Run 10K", date: daysFromNow(16, 6), venue: "Sarangkot Trailhead", city: "Pokhara", category: "Sports", price: 1800, seats: 250, description: "Timed 10K trail run with a medal and breakfast at the finish." },
 ]
 
-await connectToDb()
+await mongoose.connect(process.env.DB_URL || "mongodb://localhost:27017/citygigs")
 
 const email = (process.env.ADMIN_EMAIL || "admin@citygigs.test").toLowerCase()
 const password = process.env.ADMIN_PASSWORD || "admin123"

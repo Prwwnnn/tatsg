@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "citygigs-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "citygigs", "run", "dev"],
+      "port": 8000
+    },
+    {
+      "name": "citygigs-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "citygigs/frontend", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}

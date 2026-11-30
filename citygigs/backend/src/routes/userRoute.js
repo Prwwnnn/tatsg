@@ -1,5 +1,5 @@
 import { Router } from "express"
-import bcrypt from "bcrypt"
+import bcrypt from "bcryptjs"
 import User from "../schema/userSchema.js"
 import { protect, adminOnly } from "../middleware/auth.js"
 

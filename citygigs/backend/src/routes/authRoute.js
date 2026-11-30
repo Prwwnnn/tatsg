@@ -1,14 +1,14 @@
 import { Router } from "express"
 import jwt from "jsonwebtoken"
-import bcrypt from "bcrypt"
+import bcrypt from "bcryptjs"
 import User from "../schema/userSchema.js"
-import { secretKey } from "../constant.js"
+
 import { protect } from "../middleware/auth.js"
 
 let authRoute = Router()
 
 const fail = (message, status = 400) => Object.assign(new Error(message), { status })
-const makeToken = (user) => jwt.sign({ id: user._id }, secretKey, { expiresIn: "7d" })
+const makeToken = (user) => jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" })
 const publicUser = (user) => {
     const { password, ...rest } = user.toObject()
     return rest

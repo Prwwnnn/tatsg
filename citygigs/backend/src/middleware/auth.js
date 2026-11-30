@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken"
-import { secretKey } from "../constant.js"
+
 import User from "../schema/userSchema.js"
 
 // reads "Authorization: Bearer <token>", puts the user on req.user
@@ -11,7 +11,7 @@ export const protect = async (req, res, next) => {
             return res.status(401).json({ success: false, message: "Please log in first." })
         }
 
-        const { id } = jwt.verify(token, secretKey)
+        const { id } = jwt.verify(token, process.env.JWT_SECRET)
         const user = await User.findById(id)
         if (!user) {
             return res.status(401).json({ success: false, message: "Account no longer exists." })
